@@ -1,16 +1,25 @@
-```csharp
-public bool autocast;
+```c#
+[System.Serializable]
+public class AbilityCast
+{
+	public enum CastType { SingleTarget, AoE, Adjecent, Row, All }
+	public enum CastTargeting { SelfOnly, Ally, Enemy }
+	public enum CastTrigger { OnUse, OnHit, OnAnotherCast }
 
-public CastType castType;
-public CastTargeting castTargeting;
-public CastTrigger castTrigger;
+	public bool autocast;
 
-public float delay;
-public float scaling;
+	public CastType castType;
+	public CastTargeting castTargeting;
+	public CastTrigger castTrigger;
 
-public string animationState;
+	public float delay;
+	public float scaling;
 
-public UnityEvent abilityAction;
+	public string animationState;
 
-public EntityBehaviour target;
+	public UnityEvent abilityAction;
+
+
+	public EntityBehaviour target;
+}
 ```
