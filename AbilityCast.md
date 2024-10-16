@@ -78,11 +78,5 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 
 `target` - Target chosen for this cast. Will be automatically set if `reference` field is not empty.
 
-## Example
-
-
-
-
-
 
 
