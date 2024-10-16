@@ -11,7 +11,7 @@ public class AbilityCast
 {
 	public enum CastType { SingleTarget, AdjacentAll, AdjacentRow, Line, Row, All }
 	public enum CastTargeting { SelfOnly, Ally, Enemy }
-	public enum CastTrigger { OnUse, OnHit, OnAnotherCast, OnReferenceEffect }
+	public enum CastTrigger { OnUse, OnHit, OnAnotherCast, OnAnotherCastTrigger }
 
 	public string key;
 	public string reference;
@@ -23,9 +23,7 @@ public class AbilityCast
 	public float delay;
 	public float scaling;
 
-	public string animationState;
-
-	public UnityEvent abilityAction;
+	public UnityEvent castAction;
 
 
 	public EntityBehaviour target;
@@ -47,9 +45,9 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 ## Properties
 `key` - A string that distinguishes casts between one another. Also used for referencing a specific cast by this key.
 
-`reference` - use this to reference another casts target by its key. For example, when you want to damage adjacent enemies to the selected target. If this is not null, input from player will be skipped.
+`reference` - used to reference another casts target by its key. For example, when you want to damage adjacent enemies to the selected target. If this is not empty, input from player will be skipped.
 
-`castType` - This determines what type of effect will this cast provide. The effects are:
+`castType` - Determines what type of effect will this cast provide. The effects are:
 * SingleTarget - Cast will affect only the chosen target
 * AdjacentAll - Cast will affect all adjacent entities and the target
 * AdjacentRow - Cast will affect target and adjacent entities in the same row 
@@ -58,7 +56,26 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 * All - Cast will affect all entities on the team
 * note: line - vertical, row - horizontal
 
+`castTargeting` - Determines which entity can be targeted:
+* SelfOnly - Only caster can be targeted
+* Ally - Only ally can be targeted
+* Enemy - Only enemy can be targeted
 
+`castTrigger` - Determines when the cast will be triggered:
+* OnUse - when ability is used
+* OnHit - when target has been hit
+* OnAnotherCast - when a referenced cast has been used
+* OnAnotherCastTrigger - when a referenced cast has been triggered
+
+`delay` - puts a delay to the cast trigger. For example if trigger is OnHit and delay is 1s, this cast will be triggered 1 second after a target has been hit. Can be used for example, for a delayed impact explosion. Enemy is hit by a dark matter projectile, after a second of charging, a giant energy is released and damages adjacent enemies.
+
+`scalingStat` - _(not implemented yet)_ Which stat will be used for scaling.
+
+`scaling` - How much of the stat will be used, in percents.
+
+`castAction` - Effect of the cast. i.e spawn vfx, damage enemy, play animation, etc.
+
+`target` - Target chosen for this cast. Will be automatically set if `reference` field is not empty.
 
 
 
