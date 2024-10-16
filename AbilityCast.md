@@ -9,7 +9,7 @@ It only holds data and doesn't do any processing or calculations- all of that is
 [System.Serializable]
 public class AbilityCast
 {
-	public enum CastType { SingleTarget, AdjacentAll, AdjacentRow, AdjacentLine, Line, Row, All }
+	public enum CastType { SingleTarget, AdjacentAll, AdjacentRow, Line, Row, All }
 	public enum CastTargeting { SelfOnly, Ally, Enemy }
 	public enum CastTrigger { OnUse, OnHit, OnAnotherCast, OnReferenceEffect }
 
@@ -47,8 +47,14 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 ## Properties
 `key` - A string that distinguishes casts between one another. Also used for referencing a specific cast by this key.
 
-`reference` - use this to reference another casts target by its key.
+`reference` - use this to reference another casts target by its key. For example, when you want to damage adjacent enemies to the selected target. If this is not null, input from player will be skipped.
 
-`castType` - This determines what type of effect will this cast provide. The effects are:
+`castType` - This determines what type of effect will this cast provide. The effects are: (note: row - horizontal, line - vertical)
 * SingleTarget - Cast will affect only the chosen target
-* AdjacentAll - Cast will affect all adjacent enemies and the target
+* AdjacentAll - Cast will affect all adjacent entities and the target
+* AdjacentRow - Cast will affect target and adjacent entities in the same row 
+* Line - Cast will affect all entities in the same line
+* Row - Cast will affect all entities in the same row
+* All - Cast will affect all entities on the team
+
+
