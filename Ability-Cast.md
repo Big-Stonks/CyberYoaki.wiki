@@ -1,4 +1,4 @@
-```c#
+```cs
 public bool autocast;
 
 public CastType castType;
