@@ -5,6 +5,7 @@ This page is dedicated to explain how ability cast class is implemented, what do
 * [Basics](#basics)
 * [Usage](#usage)
 * [Properties](#properties)
+* [Example](#example)
 
 ## Basics
 Class in itself is really simple. It is just a basic data container like scriptable object, except we don't create a new asset for it, but set data in the inspector of the script it is referenced from.
@@ -14,11 +15,12 @@ It only holds data and doesn't do any processing or calculations- all of that is
 [System.Serializable]
 public class AbilityCast
 {
-	public enum CastType { SingleTarget, AoE, Adjecent, Row, All }
+	public enum CastType { SingleTarget, AdjacentAll, AdjacentRow, AdjacentLine, Line, Row, All }
 	public enum CastTargeting { SelfOnly, Ally, Enemy }
-	public enum CastTrigger { OnUse, OnHit, OnAnotherCast }
+	public enum CastTrigger { OnUse, OnHit, OnAnotherCast, OnReferenceEffect }
 
-	public bool autocast;
+	public string key;
+	public string reference;
 
 	public CastType castType;
 	public CastTargeting castTargeting;
@@ -47,3 +49,12 @@ public class Ability : MonoBehaviour
 }
 ```
 Here we can see that the Ability class is referencing it, and it's being drawn in the inspector once the Ability script is put onto a game object (a hero for example).
+
+## Properties
+`key` - A string that distinguishes casts between one another. Also used for referencing a specific cast by this key.
+
+`reference` - use this to reference another casts target by its key.
+
+`castType` - This determines what type of effect will this cast provide. The effects are:
+* SingleTarget - Cast will affect only the chosen target
+* AdjacentAll - Cast will affect all adjacent enemies and the target
