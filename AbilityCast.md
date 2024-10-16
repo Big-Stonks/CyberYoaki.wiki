@@ -49,12 +49,22 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 
 `reference` - use this to reference another casts target by its key. For example, when you want to damage adjacent enemies to the selected target. If this is not null, input from player will be skipped.
 
-`castType` - This determines what type of effect will this cast provide. The effects are: (note: row - horizontal, line - vertical)
+`castType` - This determines what type of effect will this cast provide. The effects are:
 * SingleTarget - Cast will affect only the chosen target
 * AdjacentAll - Cast will affect all adjacent entities and the target
 * AdjacentRow - Cast will affect target and adjacent entities in the same row 
 * Line - Cast will affect all entities in the same line
 * Row - Cast will affect all entities in the same row
 * All - Cast will affect all entities on the team
+* note: line - vertical, row - horizontal
+
+
+
+
+
+
+
+
+
 
 
