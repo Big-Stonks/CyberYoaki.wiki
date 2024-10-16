@@ -1,7 +1,7 @@
 ```c#
 public bool autocast;
 
-public CastType castType;
+public <font color="red">CastType</font> castType;
 public CastTargeting castTargeting;
 public CastTrigger castTrigger;
 
