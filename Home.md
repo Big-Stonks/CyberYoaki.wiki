@@ -1,4 +1,3 @@
-### # ### ## Welcome to the CyberYoaki wiki!
+# Welcome to the CyberYoaki wiki!
 
-### # ### ## [Link Text](Docs)
- 
+# [Link Text](Docs)
