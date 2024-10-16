@@ -1,12 +1,6 @@
 # Ability Cast class explanation
 This page is dedicated to explain how ability cast class is implemented, what does it do, how to extend it and more.
 
-### Table of content
-* [Basics](#basics)
-* [Usage](#usage)
-* [Properties](#properties)
-* [Example](#example)
-
 ## Basics
 Class in itself is really simple. It is just a basic data container like scriptable object, except we don't create a new asset for it, but set data in the inspector of the script it is referenced from.
 It only holds data and doesn't do any processing or calculations- all of that is done in [AbilityController](AbilityController) script.
