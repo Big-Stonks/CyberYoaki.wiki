@@ -43,7 +43,7 @@ public class Ability : MonoBehaviour
 Here we can see that the Ability class is referencing it, and it's being drawn in the inspector once the Ability script is put onto a game object (a hero for example).
 
 ## Properties
-`key` - A string that distinguishes casts between one another. Also used for referencing a specific cast by this key.
+<font color='red'>key</font> - A string that distinguishes casts between one another. Also used for referencing a specific cast by this key.
 
 `reference` - used to reference another casts target by its key. For example, when you want to damage adjacent enemies to the selected target. If this is not empty, input from player will be skipped.
 
@@ -54,7 +54,8 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 * Line - Cast will affect all entities in the same line
 * Row - Cast will affect all entities in the same row
 * All - Cast will affect all entities on the team
-* note: line - vertical, row - horizontal
+> [!NOTE]
+> note: line - vertical, row - horizontal
 
 `castTargeting` - Determines which entity can be targeted:
 * SelfOnly - Only caster can be targeted
