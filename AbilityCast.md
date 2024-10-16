@@ -11,7 +11,7 @@ public class AbilityCast
 {
 	public enum CastType { SingleTarget, AdjacentAll, AdjacentRow, Line, Row, All }
 	public enum CastTargeting { SelfOnly, Ally, Enemy }
-	public enum CastTrigger { OnUse, OnHit, OnAnotherCast, OnAnotherCastTrigger }
+	public enum CastTrigger { OnUse, OnHit, OnAnotherCast, OnAnotherCastTrigger, SelectionOnly }
 
 	public string key;
 	public string reference;
@@ -66,6 +66,7 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 * OnHit - when target has been hit
 * OnAnotherCast - when a referenced cast has been used
 * OnAnotherCastTrigger - when a referenced cast has been triggered
+* SelectionOnly - the cast is skipped once the ability is used. This is only used for setting up the ability. i.e choosing a main target. This also disables most of other features such as `delay` or `scaling`.
 
 `delay` - puts a delay to the cast trigger. For example if trigger is OnHit and delay is 1s, this cast will be triggered 1 second after a target has been hit. Can be used for example, for a delayed impact explosion. Enemy is hit by a dark matter projectile, after a second of charging, a giant energy is released and damages adjacent enemies.
 
@@ -77,7 +78,7 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 
 `target` - Target chosen for this cast. Will be automatically set if `reference` field is not empty.
 
-
+## Example
 
 
 
