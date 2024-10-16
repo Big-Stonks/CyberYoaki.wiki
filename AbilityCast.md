@@ -55,7 +55,7 @@ Here we can see that the Ability class is referencing it, and it's being drawn i
 * Row - Cast will affect all entities in the same row
 * All - Cast will affect all entities on the team
 > [!NOTE]
-> note: line - vertical, row - horizontal
+> line - vertical, row - horizontal
 
 `castTargeting` - Determines which entity can be targeted:
 * SelfOnly - Only caster can be targeted
