@@ -43,7 +43,7 @@ public class Ability : MonoBehaviour
 Here we can see that the Ability class is referencing it, and it's being drawn in the inspector once the Ability script is put onto a game object (a hero for example).
 
 ## Properties
-<font color='red'>key</font> - A string that distinguishes casts between one another. Also used for referencing a specific cast by this key.
+<span style="color:red">Key</span> - A string that distinguishes casts between one another. Also used for referencing a specific cast by this key.
 
 `reference` - used to reference another casts target by its key. For example, when you want to damage adjacent enemies to the selected target. If this is not empty, input from player will be skipped.
 
