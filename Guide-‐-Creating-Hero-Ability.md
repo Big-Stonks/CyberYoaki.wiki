@@ -64,6 +64,7 @@ protected override IEnumerator PlayOutAbility()
 	yield return null;
 }
 ```
+In other cases, this also includes data for spawning vfx on hit, playing animations, procking marks, applying statuses, or any other logic.
 
 ### 5. Finishing Ability
 Finally, we override `CompleteAbility()` coroutine to let the ability know, what it needs to do once the ability is finished. In this case, we need to reset the target so that the next time we cast ability, target is null and we have to choose it again.
