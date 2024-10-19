@@ -1,8 +1,5 @@
 Following this guide step by step is important if you want to make Eren proud _(and also create a cool ability or some<sub>thing idonknow</sub>)_
 
-Other Guides
-[Applying Status Effects](#applying-status-effects)
-
 ### 1. Creating File
 Create a new script and name it as your ability preceded by type of ability. For example: Basic_Fireball or Ultimate_ParadeOfHundredDemons.
 ![image](https://github.com/user-attachments/assets/121a4c68-47c4-40bc-a267-5af78f84f959)
@@ -119,6 +116,8 @@ public class BasicAbility_Fireball : BasicAbility, IDamageSource
 	}
 ```
 
+### Other Guides
+[Applying Status Effects](#applying-status-effects)
 
 
 
