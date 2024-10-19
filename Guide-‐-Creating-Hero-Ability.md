@@ -10,7 +10,7 @@ Create a new script and name it as your ability preceded by type of ability. For
 ![image](https://github.com/user-attachments/assets/121a4c68-47c4-40bc-a267-5af78f84f959)
 
 ### 2. Extending Class
-Extend the class from the type of ability from the class that is that of the type. If the ability is going to deal damage in any form, it has to inherit [IDamageSource](IDamageSource) as well. More on these later.
+Extend the class from the type of that specific type of ability class. If the ability is going to deal damage in any form, it has to inherit [IDamageSource](IDamageSource) as well. More on these later.
 ```c#
 public class BasicAbility_Fireball : BasicAbility, IDamageSource
 ```
