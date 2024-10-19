@@ -118,7 +118,7 @@ public class BasicAbility_Fireball : BasicAbility, IDamageSource
 ```
 
 ### Other Guides
-[Applying Status Effects](#applying-status-effects)
+[Applying Status Effects](applying-status-effects)
 
 
 
