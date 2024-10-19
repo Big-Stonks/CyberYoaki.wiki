@@ -107,6 +107,8 @@ First we extend the class from the `IStatusConsumable` interface.
 ```c#
 public class FireMark : StatusEffect, IStatusConsumable, IDamageSource
 ```
+> [!NOTE]
+> Check out other [Status Effect Funcionalities]()
 
 
 
