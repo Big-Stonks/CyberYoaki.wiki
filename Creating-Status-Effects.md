@@ -77,8 +77,8 @@ public override void OnTick()
 }
 ```
 ### 3.1 Specifics
-In order to understand a logic behind creating abilities, we're going to go through another example of creating a `Vulnerable` status effect. Some effects are not easy to understand logically such as Vulnerable or Stun because they provide a constant effect rather than doing their action once a turn.
-In case of `Vulnerable`, once the effect is applied, we need to tell the target to take 50% more damage by subscribing to the target's `takeDamageModification`, and then unsubscribing once the effect is removed.
+In order to understand a logic behind creating abilities, we're going to go through another example of creating a ``Vulnerable`` status effect. Most effects will not work like our regular DoT as they will provide more complex functionality while they are applied, not necessarily at the start of turn.
+In case of ``Vulnerable``, once the effect is applied, we need to tell the target to take 50% more damage by subscribing to the target's `takeDamageModification`, and then unsubscribing once the effect is removed.
 ```c#
 public class Vulnerable : StatusEffect
 {
@@ -99,8 +99,8 @@ public class Vulnerable : StatusEffect
 	}
 }
 ```
-## 4. Additional Functionality
-The system provides an easy way to extend the functionality of the status by simply extending the class from required interface.
+## 4. Status Add-ons
+The system provides an easy way to extend the functionality of the status by implementing a status add-on.
 Let's say that our Fireball applies the mark when it hits the enemy, and then consumes that mark to deal more damage when it hits it again.
 ### 1. Extending the Class
 First we extend the class from the `IStatusConsumable` interface.
@@ -108,7 +108,63 @@ First we extend the class from the `IStatusConsumable` interface.
 public class FireMark : StatusEffect, IStatusConsumable, IDamageSource
 ```
 > [!NOTE]
-> Check out other [Status Effect Funcionalities]()
+> Check out other [Status Effect Add-ons]().
+### 2. Declaring Add-on Specifics
+For our `IStatusConsumable` add-on, we are required to declare only one new function- `public void Consume()` let us know what happens when the status in consumed, in this case, we deal more damage.
+```c#
+public void Consume()
+{
+	target.TakeDamage(3, this);
+}
+```
+
+> [!IMPORTANT]
+> Find the class in [Status Effect Add-on list]() in order to find the required functions to declare.
+
+> [!TIP]
+> We can also just hold the cursor over the inhertied class, choose `Show potential fixes`, and then click on `Implement Interface` in order to automatically generate required functions.
+
+### 3. Finishing Up
+Now that we told our status **what** to do, we just need to declare **when** will the status be consumed. In our case when the enemy takes damage from the same ability.
+First we create a new function and subscribe it to the targets `OnTakeDamage` action when the status is applied, and remove it once the status is removed. So whenever the target takes damage, we check if it's the fireball ability.
+```c#
+public override void OnApply()
+{
+	target.onTakeDamage += CheckForConsumeCondition;
+}
+
+public override void OnRemove()
+{
+	target.onTakeDamage -= CheckForConsumeCondition;
+}
+
+public void CheckForConsumeCondition(IDamageSource damageSource, StatManager damagedTarget)
+{
+
+}
+```
+Finally, we can check if the damage sources hit the target as damage source that applied the status. If it did, we `Consume()` the status, and deal the damage.
+```c#
+public void CheckForConsumeCondition(IDamageSource damageSource, StatManager damagedTarget)
+{
+	if (damageSource == sourceAbility as IDamageSource)
+	{
+		Consume();
+		CombatManager.instance.onAbilityFinished += (ability) => damagedTarget.GetComponent<StatusManager>().RemoveStatus(this);
+	}
+}
+```
+
+
+
+
+
+
+
+
+
+
+
 
 
 
