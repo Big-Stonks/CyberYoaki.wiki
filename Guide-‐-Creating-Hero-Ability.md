@@ -114,6 +114,7 @@ public class BasicAbility_Fireball : BasicAbility, IDamageSource
 
 		target = null;
 	}
+}
 ```
 
 ### Other Guides
