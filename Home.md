@@ -5,4 +5,4 @@ Here we will learn how to pump the content like the real sigma.
 
 
 ### Guides
-- [Creating Ability](
+- [Creating Ability](Guide-‐-Creating-Hero-Ability)
