@@ -23,12 +23,13 @@ At the end, we queue ability to be played in our [CombatManager](CombatManager) 
 ```c#
 protected override IEnumerator AbilitySetup()
 {
-        // This simply waits until our GetEntity() returns something other than null (enemy) and stores the entity in our target variable.
 	yield return new WaitUntil(() => AbilityUtils.UserSelection.GetEntity(out target) != null);
 
 	CombatManager.QueueAbility(this);
 }
 ```
+> [!NOTE]
+> `yield return new WaitUntil()`- This simply waits until our GetEntity() returns something other than null (enemy) and stores the entity in our target variable.
 
 ### 4. Declaring Ability Logic
 Now we override `PlayOutAbility()` which determines the actual ability behavior and effects. This is automatically called by [CombatManager](CombatManager) when the queue reaches this ability. This contains all the data and logic for ability including dealing damage, spawning projectiles, vfx, playing animations and so on.
@@ -64,7 +65,8 @@ protected override IEnumerator PlayOutAbility()
 	yield return null;
 }
 ```
-In other cases, this also includes data for spawning vfx on hit, playing animations, procking marks, applying statuses, or any other logic.
+> [!NOTE]
+> In other cases, this also includes data for spawning vfx on hit, playing animations, procking marks, applying statuses, or any other logic.
 
 ### 5. Finishing Ability
 Finally, we override `CompleteAbility()` coroutine to let the ability know, what it needs to do once the ability is finished. In this case, we need to reset the target so that the next time we cast ability, target is null and we have to choose it again.
@@ -78,6 +80,46 @@ protected override IEnumerator CompleteAbility()
 ```
 > [!CAUTION]
 > Make sure to call `yield return base.CompleteAbility()` **BEFORE** any other logic so that the system can clean up other necessary stuff.
+
+### 6. Complete Script
+Finally, this is what our script should look like.
+```c#
+public class BasicAbility_Fireball : BasicAbility, IDamageSource
+{
+        // Stores targeted enemy
+	EnemyBehaviour target;
+        // Stores fireball prefab
+	public Projectile_StraightPath projectilePrefab;
+
+	protected override IEnumerator AbilitySetup()
+	{
+		yield return new WaitUntil(() => AbilityUtils.UserSelection.GetEntity(out target) != null);
+
+		CombatManager.QueueAbility(this);
+	}
+
+	protected override IEnumerator PlayOutAbility()
+	{
+		Projectile_StraightPath p = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+		p.target = target;
+		p.speed = 4;
+		p.onTargetReached += () =>
+		{
+			target.GetComponent<StatManager>().TakeDamage(5, this);
+
+			FinishAbility();
+		};
+
+		yield return null;
+	}
+
+	protected override IEnumerator CompleteAbility()
+	{
+		yield return base.CompleteAbility();
+
+		target = null;
+	}
+```
 
 ## Adding Effects
 
