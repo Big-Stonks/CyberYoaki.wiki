@@ -2,7 +2,7 @@ Following this guide step by step is important if you want to make Eren proud _(
 
 ### Steps
 1. [Base Setup](#base-setup)
-2. [Adding Effects](#adding-effects)
+2. [Applying Status Effects](#applying-status-effects)
 
 ## Base Setup
 ### 1. Creating File
@@ -121,7 +121,7 @@ public class BasicAbility_Fireball : BasicAbility, IDamageSource
 	}
 ```
 
-## Adding Effects
+## Applying Status Effects
 
 
 
